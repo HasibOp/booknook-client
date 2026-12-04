@@ -20,7 +20,7 @@ export default function GlobalError({
           <button
             type='button'
             onClick={() => retry()}
-            className='btn btn-primary rounded-full px-8'
+            className='btn btn-primary px-8'
           >
             Try again
           </button>

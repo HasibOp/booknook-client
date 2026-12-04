@@ -16,10 +16,7 @@ export default async function EditBookPage({
 
   return (
     <section className='container-page section-space flex flex-col gap-6'>
-      <Link
-        href='/my-books'
-        className='btn btn-ghost btn-sm w-fit rounded-full'
-      >
+      <Link href='/my-books' className='btn btn-ghost btn-sm w-fit'>
         <HiArrowLeft className='size-4' />
         Back to My Books
       </Link>

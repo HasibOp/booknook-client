@@ -18,8 +18,8 @@ export default function Navbar() {
   const links = user ? [...publicLinks, ...privateLinks] : publicLinks;
 
   return (
-    <header className='sticky top-0 z-40 border-b border-base-300/70 bg-base-100/85 backdrop-blur-md'>
-      <nav className='container-page flex h-18 items-center justify-between gap-4'>
+    <header className='sticky top-0 z-40 border-b border-base-300 bg-base-100/92 backdrop-blur-sm'>
+      <nav className='container-page flex h-16 items-center justify-between gap-4'>
         <Logo />
 
         <div className='hidden lg:block'>
@@ -37,13 +37,10 @@ export default function Navbar() {
             <UserMenu name={user.name} email={user.email} image={user.image} />
           ) : (
             <div className='hidden items-center gap-2 sm:flex'>
-              <Link href='/login' className='btn btn-ghost rounded-full px-5'>
+              <Link href='/login' className='btn btn-ghost px-4'>
                 Login
               </Link>
-              <Link
-                href='/register'
-                className='btn btn-primary rounded-full px-5'
-              >
+              <Link href='/register' className='btn btn-primary px-4'>
                 Register
               </Link>
             </div>
@@ -74,14 +71,14 @@ export default function Navbar() {
                 <Link
                   href='/login'
                   onClick={closeMenu}
-                  className='btn btn-outline flex-1 rounded-full'
+                  className='btn btn-outline flex-1'
                 >
                   Login
                 </Link>
                 <Link
                   href='/register'
                   onClick={closeMenu}
-                  className='btn btn-primary flex-1 rounded-full'
+                  className='btn btn-primary flex-1'
                 >
                   Register
                 </Link>

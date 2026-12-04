@@ -20,7 +20,7 @@ export default async function NewArrivals() {
       <SectionHeading
         eyebrow='Fresh on the shelf'
         title='New Arrivals'
-        subtitle='The six newest books our readers have added to BookNook. Grab one before someone else does.'
+        subtitle='The six books most recently added to the shelf. Each card shows how many copies are free right now.'
       />
 
       {failed ? (
@@ -32,20 +32,17 @@ export default async function NewArrivals() {
           page in a moment.
         </div>
       ) : books.length === 0 ? (
-        <p className='text-center text-base-content/70'>
+        <p className='text-base-content/70'>
           No books on the shelf yet. Be the first to add one!
         </p>
       ) : (
         <BookGrid books={books} />
       )}
 
-      <div className='mt-12 flex justify-center'>
-        <Link
-          href='/books'
-          className='btn btn-primary btn-lg rounded-full px-8'
-        >
+      <div className='mt-12 flex'>
+        <Link href='/books' className='group btn btn-primary btn-lg gap-3 px-7'>
           See All Books
-          <HiArrowRight className='size-5' />
+          <HiArrowRight className='size-5 transition-transform duration-200 ease-out group-hover:translate-x-1' />
         </Link>
       </div>
     </section>

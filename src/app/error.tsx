@@ -25,7 +25,7 @@ export default function ErrorPage({
         <span className='flex size-20 items-center justify-center rounded-full bg-error/10 text-error'>
           <HiOutlineExclamationTriangle className='size-10' />
         </span>
-        <h1 className='text-3xl font-semibold sm:text-4xl'>
+        <h1 className='display text-[clamp(2.4rem,1.8rem+2vw,3.5rem)]'>
           Something went wrong
         </h1>
         <p className='text-base-content/70'>
@@ -36,12 +36,12 @@ export default function ErrorPage({
           <button
             type='button'
             onClick={() => retry()}
-            className='btn btn-primary rounded-full px-8'
+            className='btn btn-primary px-8'
           >
             <HiOutlineArrowPath className='size-5' />
             Try again
           </button>
-          <Link href='/' className='btn btn-ghost rounded-full px-6'>
+          <Link href='/' className='btn btn-ghost px-6'>
             Back to Home
           </Link>
         </div>

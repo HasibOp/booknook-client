@@ -31,11 +31,11 @@ export default function BookCover({
       {failed ? (
         <div className='absolute inset-0 flex flex-col items-center justify-center gap-3 bg-linear-to-br from-neutral via-neutral to-primary/70 p-5 text-center text-neutral-content'>
           <LogoMark className='size-10 opacity-80' />
-          <p className='line-clamp-3 font-display text-lg font-semibold leading-snug'>
+          <p className='line-clamp-3 font-display text-xl leading-tight font-bold font-stretch-condensed'>
             {title}
           </p>
           {author && (
-            <p className='text-xs uppercase tracking-widest text-neutral-content/70'>
+            <p className='label-caps text-[0.66rem] text-neutral-content/70'>
               {author}
             </p>
           )}
@@ -50,7 +50,7 @@ export default function BookCover({
             sizes ?? '(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 90vw'
           }
           onError={() => setFailedSrc(src)}
-          className='object-cover transition-transform duration-500 group-hover:scale-105'
+          className='object-cover transition-transform duration-500 ease-out group-hover:scale-104'
         />
       )}
     </div>

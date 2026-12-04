@@ -323,7 +323,7 @@ export default function BookForm({
         <button
           type='submit'
           disabled={busy}
-          className='btn btn-primary btn-lg mt-2 rounded-full sm:w-fit sm:px-10'
+          className='btn btn-primary btn-lg mt-2 sm:w-fit sm:px-10'
         >
           {busy && <span className='loading loading-spinner loading-sm' />}
           {stage === 'uploading'

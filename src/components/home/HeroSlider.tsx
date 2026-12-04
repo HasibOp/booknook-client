@@ -12,6 +12,7 @@ import {
 } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { HiArrowRight } from 'react-icons/hi2';
+import DueSlip from './DueSlip';
 import 'swiper/css';
 import 'swiper/css/effect-fade';
 import 'swiper/css/navigation';
@@ -20,85 +21,103 @@ import 'swiper/css/pagination';
 const slides = [
   {
     image: '/images/hero/library-lights.webp',
-    eyebrow: 'Welcome to BookNook',
-    title: 'Find your next favourite book',
-    text: "Browse a growing shelf of novels, science, history and children's books, all shared by readers like you.",
+    eyebrow: 'On the shelf',
+    title: 'Borrow a book. Bring it back in seven days.',
+    text: "Novels, science, history and children's books, all shared by the readers who use BookNook. No library card and no fees.",
   },
   {
     image: '/images/hero/classic-shelves.webp',
-    eyebrow: 'Borrow in one click',
-    title: 'Take a book home for a week',
-    text: 'Borrow any available book for 7 days. Your books and their return dates stay neatly organised in one place.',
+    eyebrow: 'Issued in one click',
+    title: 'Every loan comes with its due date.',
+    text: 'Confirm a borrow and the return date is set seven days out. My Borrows keeps every book and its date in one place.',
   },
   {
     image: '/images/hero/curved-library.webp',
-    eyebrow: 'Share your shelf',
-    title: 'Give your books a second life',
-    text: 'Add the books you love so other readers can enjoy them too. Every book you share helps the library grow.',
+    eyebrow: 'Lend from your shelf',
+    title: 'Your finished books deserve a second reader.',
+    text: 'Add a book with a photo of its cover. Readers borrow it, bring it back, and it goes out again.',
   },
   {
     image: '/images/hero/book-spines.webp',
-    eyebrow: 'Return and repeat',
-    title: 'Finished a story? Start another',
-    text: 'Return a book in a single click so the next reader can pick it up, then choose your next adventure.',
+    eyebrow: 'Returns',
+    title: 'Done reading? Return it, pick the next.',
+    text: 'Return a book from My Borrows in one click. The copy goes straight back on the shelf for the next reader.',
   },
 ];
 
 export default function HeroSlider() {
   return (
-    <section aria-label='Featured' className='hero-slider relative'>
-      <Swiper
-        modules={[A11y, Autoplay, EffectFade, Keyboard, Navigation, Pagination]}
-        effect='fade'
-        fadeEffect={{ crossFade: true }}
-        loop
-        speed={900}
-        autoplay={{
-          delay: 5500,
-          disableOnInteraction: false,
-          pauseOnMouseEnter: true,
-        }}
-        keyboard={{ enabled: true }}
-        pagination={{ clickable: true }}
-        navigation
-        className='h-[min(78vh,640px)] min-h-120'
-      >
-        {slides.map((slide, index) => (
-          <SwiperSlide key={slide.title}>
-            <div className='relative h-full w-full'>
-              <Image
-                src={slide.image}
-                alt=''
-                fill
-                priority={index === 0}
-                sizes='100vw'
-                className='object-cover'
-              />
-              <div className='absolute inset-0 bg-linear-to-r from-neutral/90 via-neutral/65 to-neutral/10' />
-              <div className='container-page relative flex h-full items-center'>
-                <div className='flex max-w-xl flex-col gap-5 text-neutral-content'>
-                  <span className='w-fit rounded-full border border-accent/70 bg-neutral/40 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.2em] text-accent'>
+    <section
+      aria-labelledby='hero-heading'
+      className='hero-slider relative border-b border-base-300'
+    >
+      <h1 id='hero-heading' className='sr-only'>
+        BookNook, a small online lending library
+      </h1>
+      <div className='container-page grid pt-8 pb-12 sm:pt-12 lg:grid-cols-12 lg:gap-x-6 lg:pt-14 lg:pb-14'>
+        <Swiper
+          modules={[
+            A11y,
+            Autoplay,
+            EffectFade,
+            Keyboard,
+            Navigation,
+            Pagination,
+          ]}
+          effect='fade'
+          fadeEffect={{ crossFade: true }}
+          loop
+          speed={700}
+          autoplay={{
+            delay: 6500,
+            disableOnInteraction: false,
+            pauseOnMouseEnter: true,
+          }}
+          keyboard={{ enabled: true }}
+          pagination={{ clickable: true }}
+          navigation
+          className='w-full min-w-0 lg:col-span-full lg:row-start-1'
+        >
+          {slides.map((slide, index) => (
+            <SwiperSlide key={slide.title} className='bg-base-100'>
+              <div className='grid h-full gap-8 lg:grid-cols-12 lg:items-center lg:gap-x-6'>
+                <div className='flex flex-col items-start gap-6 lg:col-span-7 lg:pr-8'>
+                  <span className='label-caps text-primary motion-safe:animate-rise'>
                     {slide.eyebrow}
                   </span>
-                  <h2 className='text-4xl font-semibold leading-[1.1] sm:text-5xl lg:text-6xl'>
+                  <h2 className='display text-[clamp(3rem,1.4rem+5vw,5.75rem)] text-base-content motion-safe:animate-settle'>
                     {slide.title}
                   </h2>
-                  <p className='max-w-md text-base leading-relaxed text-neutral-content/85 sm:text-lg'>
+                  <p className='max-w-[44ch] text-lg leading-relaxed text-base-content/70 motion-safe:animate-rise motion-safe:[animation-delay:120ms]'>
                     {slide.text}
                   </p>
                   <Link
                     href='/books'
-                    className='btn btn-accent btn-lg mt-2 w-fit rounded-full px-8'
+                    className='group btn btn-primary btn-lg gap-3 px-7 motion-safe:animate-rise motion-safe:[animation-delay:220ms]'
                   >
                     Browse Books
-                    <HiArrowRight className='size-5' />
+                    <HiArrowRight className='size-5 transition-transform duration-200 ease-out group-hover:translate-x-1' />
                   </Link>
                 </div>
+                <div className='relative lg:col-span-5'>
+                  <div className='relative aspect-4/3 overflow-hidden rounded-box bg-base-200 sm:aspect-2/1 lg:aspect-4/5'>
+                    <Image
+                      src={slide.image}
+                      alt=''
+                      fill
+                      priority={index === 0}
+                      sizes='(min-width: 1024px) 40vw, 100vw'
+                      className='object-cover grayscale-[30%]'
+                    />
+                    <div className='absolute inset-0 bg-primary/12 mix-blend-multiply' />
+                  </div>
+                </div>
               </div>
-            </div>
-          </SwiperSlide>
-        ))}
-      </Swiper>
+            </SwiperSlide>
+          ))}
+        </Swiper>
+        <DueSlip className='relative z-10 mx-auto mt-4 rotate-1 lg:col-span-3 lg:col-start-7 lg:row-start-1 lg:mx-0 lg:mt-0 lg:-mb-24 lg:self-end lg:rotate-0' />
+      </div>
     </section>
   );
 }

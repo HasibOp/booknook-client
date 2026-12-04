@@ -281,7 +281,7 @@ export default function ProfileView({ user }: { user: ProfileUser }) {
           <button
             type='submit'
             disabled={saving || !isDirty}
-            className='btn btn-primary rounded-full px-8'
+            className='btn btn-primary px-8'
           >
             {saving && <span className='loading loading-spinner loading-sm' />}
             {saving ? 'Saving...' : 'Save Changes'}
@@ -290,7 +290,7 @@ export default function ProfileView({ user }: { user: ProfileUser }) {
             type='button'
             onClick={() => reset()}
             disabled={saving || !isDirty}
-            className='btn btn-ghost rounded-full'
+            className='btn btn-ghost'
           >
             Discard changes
           </button>

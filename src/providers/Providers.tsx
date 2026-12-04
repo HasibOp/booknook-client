@@ -25,7 +25,7 @@ export default function Providers({ children }: { children: React.ReactNode }) {
         toastOptions={{
           duration: 3500,
           className:
-            'bg-base-100! text-base-content! rounded-2xl! shadow-lg! border border-base-300',
+            'bg-base-100! text-base-content! rounded-box! shadow-lg! border border-base-300',
           success: {
             iconTheme: {
               primary: 'var(--color-success)',

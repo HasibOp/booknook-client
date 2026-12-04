@@ -43,11 +43,12 @@ const contacts: { icon: IconType; text: string; href?: string }[] = [
   { icon: HiOutlineMapPin, text: 'Road 7, Dhanmondi, Dhaka 1205' },
 ];
 
+const linkClass =
+  'inline-block py-0.5 text-neutral-content/80 underline decoration-transparent underline-offset-4 transition-colors duration-150 hover:text-neutral-content hover:decoration-lilac';
+
 function FooterHeading({ children }: { children: React.ReactNode }) {
   return (
-    <h3 className='mb-4 font-sans text-sm font-bold uppercase tracking-[0.2em] text-neutral-content/60'>
-      {children}
-    </h3>
+    <h3 className='label-caps mb-5 text-neutral-content/60'>{children}</h3>
   );
 }
 
@@ -56,15 +57,16 @@ export default function Footer() {
 
   return (
     <footer className='bg-neutral text-neutral-content'>
-      <div className='container-page grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1.3fr]'>
-        <div className='flex flex-col gap-5'>
+      <div className='container-page grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1.4fr]'>
+        <div className='flex flex-col gap-6'>
           <Logo
             textClassName='text-neutral-content'
-            accentClassName='text-accent'
+            accentClassName='text-lilac'
           />
           <p className='max-w-xs text-sm leading-relaxed text-neutral-content/70'>
-            A cozy little online library. Share the books on your shelf, borrow
-            a new favourite and return it when you are done.
+            A small lending library run by its readers. Share the books on your
+            shelf, borrow one for seven days and bring it back when you are
+            done.
           </p>
           <div className='flex gap-2'>
             {socials.map(({ href, label, icon: Icon }) => (
@@ -74,7 +76,7 @@ export default function Footer() {
                 target='_blank'
                 rel='noopener noreferrer'
                 aria-label={label}
-                className='btn btn-circle btn-sm border-neutral-content/20 bg-neutral-content/5 text-neutral-content hover:border-secondary hover:bg-secondary hover:text-secondary-content'
+                className='flex size-9 items-center justify-center rounded-field border border-neutral-content/20 text-neutral-content/80 transition-colors duration-150 hover:border-neutral-content hover:bg-neutral-content hover:text-neutral'
               >
                 <Icon className='size-4' />
               </a>
@@ -84,13 +86,13 @@ export default function Footer() {
 
         <div>
           <FooterHeading>Explore</FooterHeading>
-          <ul className='flex flex-col gap-2.5 text-sm'>
+          <ul className='flex flex-col gap-3 text-sm'>
             {exploreLinks.map(({ href, label, isPrivate }) => (
               <li key={href}>
                 <Link
                   href={href}
                   prefetch={isPrivate ? false : undefined}
-                  className='text-neutral-content/80 transition-colors hover:text-secondary'
+                  className={linkClass}
                 >
                   {label}
                 </Link>
@@ -100,13 +102,13 @@ export default function Footer() {
         </div>
 
         <div>
-          <FooterHeading>Categories</FooterHeading>
-          <ul className='flex flex-col gap-2.5 text-sm'>
+          <FooterHeading>Shelves</FooterHeading>
+          <ul className='flex flex-col gap-3 text-sm'>
             {categories.map((category) => (
               <li key={category}>
                 <Link
                   href={`/books?category=${category}`}
-                  className='text-neutral-content/80 transition-colors hover:text-secondary'
+                  className={linkClass}
                 >
                   {category}
                 </Link>
@@ -117,18 +119,15 @@ export default function Footer() {
 
         <div>
           <FooterHeading>Visit or write to us</FooterHeading>
-          <ul className='flex flex-col gap-3 text-sm'>
+          <ul className='flex flex-col gap-3.5 text-sm'>
             {contacts.map(({ icon: Icon, text, href }) => (
               <li
                 key={text}
                 className='flex items-start gap-3 text-neutral-content/80'
               >
-                <Icon className='mt-0.5 size-5 shrink-0 text-secondary' />
+                <Icon className='mt-0.5 size-4.5 shrink-0 text-lilac' />
                 {href ? (
-                  <a
-                    href={href}
-                    className='transition-colors hover:text-secondary'
-                  >
+                  <a href={href} className={linkClass}>
                     {text}
                   </a>
                 ) : (
@@ -140,18 +139,15 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className='border-t border-neutral-content/10'>
-        <div className='container-page flex flex-col items-center justify-between gap-2 py-5 text-center text-xs text-neutral-content/60 sm:flex-row sm:text-left'>
+      <div className='border-t border-neutral-content/12'>
+        <div className='container-page flex flex-col items-center justify-between gap-3 py-5 text-center text-xs text-neutral-content/60 md:flex-row md:text-left'>
           <p>&copy; {year} BookNook. All rights reserved.</p>
-          <div className='flex flex-col items-center gap-2 sm:flex-row sm:gap-4'>
-            <Link
-              href='/privacy'
-              className='transition-colors hover:text-secondary'
-            >
-              Privacy Policy
-            </Link>
-            <p>Made with care for readers everywhere.</p>
-          </div>
+          <p className='slip-date hidden text-[0.7rem] lg:block'>
+            Please return on or before the date last stamped
+          </p>
+          <Link href='/privacy' className={`${linkClass} min-h-6 leading-5`}>
+            Privacy Policy
+          </Link>
         </div>
       </div>
     </footer>

@@ -93,7 +93,7 @@ export default function BookFilters({ category, search }: BookFiltersProps) {
               type='button'
               aria-pressed={active}
               onClick={() => applyFilters({ category: tab })}
-              className={`btn btn-sm rounded-full px-4 ${active ? 'btn-primary' : 'btn-ghost bg-base-200'}`}
+              className={`btn btn-sm px-4 ${active ? 'btn-primary' : 'btn-ghost bg-base-200'}`}
             >
               {tab}
             </button>

@@ -162,7 +162,7 @@ export default function RegisterForm() {
         <button
           type='submit'
           disabled={isSubmitting}
-          className='btn btn-primary mt-2 w-full rounded-full'
+          className='btn btn-primary mt-2 w-full'
         >
           {isSubmitting && (
             <span className='loading loading-spinner loading-sm' />

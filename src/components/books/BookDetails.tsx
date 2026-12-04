@@ -15,11 +15,17 @@ import Avatar from '@/components/ui/Avatar';
 import EmptyState from '@/components/ui/EmptyState';
 import Spinner from '@/components/ui/Spinner';
 import { apiErrorMessage } from '@/lib/api';
+import { BORROW_DAYS } from '@/lib/config';
 import { bookQuery, isMissing, myBorrowsQuery } from '@/lib/queries';
 import BookCover from './BookCover';
 import BorrowModal from './BorrowModal';
 
 const dateFormat = new Intl.DateTimeFormat('en-US', { dateStyle: 'long' });
+const stampFormat = new Intl.DateTimeFormat('en-GB', {
+  day: '2-digit',
+  month: 'short',
+  year: 'numeric',
+});
 
 type BookDetailsProps = {
   id: string;
@@ -62,7 +68,7 @@ export default function BookDetails({ id, user }: BookDetailsProps) {
           type='button'
           onClick={() => refetch()}
           disabled={isFetching}
-          className='btn btn-sm btn-warning rounded-full'
+          className='btn btn-sm btn-warning'
         >
           {isFetching && (
             <span className='loading loading-spinner loading-xs' />
@@ -112,11 +118,11 @@ export default function BookDetails({ id, user }: BookDetailsProps) {
           <div className='flex flex-col gap-3'>
             <Link
               href={`/books?category=${book.category}`}
-              className='badge badge-primary badge-soft w-fit font-semibold'
+              className='label-caps w-fit rounded-selector border border-base-300 px-2 py-1.5 text-[0.68rem] transition-colors duration-150 hover:border-primary hover:text-primary'
             >
               {book.category}
             </Link>
-            <h1 className='text-4xl font-semibold leading-tight sm:text-5xl'>
+            <h1 className='display text-[clamp(2.6rem,1.8rem+3vw,4.5rem)]'>
               {book.title}
             </h1>
             <p className='text-lg text-base-content/70'>
@@ -127,16 +133,14 @@ export default function BookDetails({ id, user }: BookDetailsProps) {
             </p>
           </div>
 
-          <div
-            className={`flex flex-col gap-3 rounded-box border p-5 ${
-              available
-                ? 'border-success/30 bg-success/5'
-                : 'border-error/30 bg-error/5'
-            }`}
-          >
-            <p
-              className={`flex items-center gap-2 font-semibold ${available ? 'text-success' : 'text-error'}`}
-            >
+          <div className='slip flex flex-col gap-3 p-5'>
+            <div className='slip-rule flex items-baseline justify-between gap-3 border-b-2 pb-2'>
+              <span className='label-caps text-[0.68rem]'>Loan card</span>
+              <span className='slip-date text-xs font-semibold'>
+                Loan {BORROW_DAYS} days
+              </span>
+            </div>
+            <p className='flex items-center gap-2 font-semibold'>
               <HiOutlineSquare3Stack3D className='size-5 shrink-0' />
               {available
                 ? `${book.availableCopies} of ${book.totalCopies} ${copyWord} available`
@@ -145,7 +149,7 @@ export default function BookDetails({ id, user }: BookDetailsProps) {
                   : `All ${book.totalCopies} copies are borrowed right now`}
             </p>
             <progress
-              className={`progress w-full ${available ? 'progress-success' : 'progress-error'}`}
+              className={`progress h-2 w-full bg-accent-content/15 ${available ? 'progress-primary' : 'progress-error'}`}
               value={book.availableCopies}
               max={book.totalCopies}
               aria-label='Copies available'
@@ -163,7 +167,7 @@ export default function BookDetails({ id, user }: BookDetailsProps) {
             <div className='flex items-center gap-3 rounded-box bg-base-200/60 p-4'>
               <Avatar name={book.addedBy.name} size={44} />
               <div className='min-w-0'>
-                <dt className='text-xs font-semibold uppercase tracking-widest text-base-content/50'>
+                <dt className='label-caps text-[0.66rem] text-base-content/60'>
                   Added by
                 </dt>
                 <dd className='truncate font-semibold'>{book.addedBy.name}</dd>
@@ -177,10 +181,10 @@ export default function BookDetails({ id, user }: BookDetailsProps) {
                 <HiOutlineCalendarDays className='size-6' />
               </span>
               <div>
-                <dt className='text-xs font-semibold uppercase tracking-widest text-base-content/50'>
+                <dt className='label-caps text-[0.66rem] text-base-content/60'>
                   Date added
                 </dt>
-                <dd className='font-semibold'>
+                <dd className='slip-date text-sm font-semibold'>
                   {dateFormat.format(new Date(book.createdAt))}
                 </dd>
               </div>
@@ -188,9 +192,19 @@ export default function BookDetails({ id, user }: BookDetailsProps) {
           </dl>
 
           {myBorrow && (
-            <div role='status' className='alert alert-info alert-soft'>
-              <HiOutlineCheckCircle className='size-6 shrink-0' />
-              <span>
+            <div
+              role='status'
+              className='flex flex-col gap-4 rounded-box border border-primary/30 bg-primary/5 p-4 sm:flex-row sm:items-center'
+            >
+              <span className='stamp shrink-0 self-start text-primary [--stamp-tilt:-4deg] sm:self-center'>
+                <span className='label-caps text-[0.7rem] tracking-[0.3em]'>
+                  Due
+                </span>
+                <span className='slip-date text-sm font-semibold leading-none'>
+                  {stampFormat.format(new Date(myBorrow.returnDate))}
+                </span>
+              </span>
+              <span className='text-sm leading-relaxed'>
                 You borrowed this book on{' '}
                 {dateFormat.format(new Date(myBorrow.borrowDate))}. Please
                 return it by{' '}
@@ -207,20 +221,12 @@ export default function BookDetails({ id, user }: BookDetailsProps) {
 
           <div className='flex flex-col gap-3 sm:flex-row'>
             {myBorrows.isPending ? (
-              <button
-                type='button'
-                disabled
-                className='btn btn-lg rounded-full px-8'
-              >
+              <button type='button' disabled className='btn btn-lg px-8'>
                 <span className='loading loading-spinner loading-sm' />
                 Checking your borrows...
               </button>
             ) : myBorrow ? (
-              <button
-                type='button'
-                disabled
-                className='btn btn-lg rounded-full px-8'
-              >
+              <button type='button' disabled className='btn btn-lg px-8'>
                 <HiOutlineCheckCircle className='size-5' />
                 Already Borrowed
               </button>
@@ -228,22 +234,18 @@ export default function BookDetails({ id, user }: BookDetailsProps) {
               <button
                 type='button'
                 onClick={() => setBorrowOpenedAt(Date.now())}
-                className='btn btn-primary btn-lg rounded-full px-8'
+                className='btn btn-primary btn-lg px-8'
               >
                 <HiOutlineBookOpen className='size-5' />
                 Borrow This Book
               </button>
             ) : (
-              <button
-                type='button'
-                disabled
-                className='btn btn-lg rounded-full px-8'
-              >
+              <button type='button' disabled className='btn btn-lg px-8'>
                 <HiOutlineNoSymbol className='size-5' />
                 Not Available
               </button>
             )}
-            <Link href='/books' className='btn btn-ghost btn-lg rounded-full'>
+            <Link href='/books' className='btn btn-ghost btn-lg'>
               <HiArrowLeft className='size-5' />
               Back to All Books
             </Link>

@@ -15,7 +15,9 @@ export default function Home() {
         <NewArrivals />
       </Suspense>
       <HowItWorks />
-      <TopCategories />
+      <Suspense fallback={<Spinner label='Loading the shelves...' />}>
+        <TopCategories />
+      </Suspense>
     </>
   );
 }

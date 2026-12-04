@@ -49,10 +49,16 @@ export default function NavLinks({
               href={href}
               onClick={onNavigate}
               aria-current={active ? 'page' : undefined}
-              className={`block rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
-                active
-                  ? 'bg-primary/10 text-primary'
-                  : 'text-base-content/75 hover:bg-base-200 hover:text-base-content'
+              className={`relative block rounded-field px-3.5 py-2 text-sm font-semibold transition-colors duration-150 ${
+                vertical
+                  ? active
+                    ? 'bg-primary/10 text-primary'
+                    : 'text-base-content/75 hover:bg-base-200 hover:text-base-content'
+                  : `after:absolute after:inset-x-3.5 after:-bottom-px after:h-0.5 after:origin-left after:bg-primary after:transition-transform after:duration-200 after:ease-out ${
+                      active
+                        ? 'text-primary after:scale-x-100'
+                        : 'text-base-content/75 after:scale-x-0 hover:text-base-content hover:after:scale-x-100'
+                    }`
               }`}
             >
               {label}

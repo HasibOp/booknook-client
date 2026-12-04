@@ -15,7 +15,7 @@ export default function Spinner({
         fullPage ? 'min-h-[50vh] flex-1' : 'py-16'
       }`}
     >
-      <span className='loading loading-ring loading-lg text-primary' />
+      <span className='loading loading-dots loading-lg text-primary' />
       <span className='text-sm font-medium'>{label}</span>
     </div>
   );

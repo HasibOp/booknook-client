@@ -22,10 +22,7 @@ export default function EmptyState({
       <h3 className='text-2xl font-semibold'>{title}</h3>
       <p className='text-base-content/70'>{text}</p>
       {actionHref && actionLabel && (
-        <Link
-          href={actionHref}
-          className='btn btn-primary mt-2 rounded-full px-6'
-        >
+        <Link href={actionHref} className='btn btn-primary mt-2 px-6'>
           {actionLabel}
         </Link>
       )}

@@ -11,6 +11,11 @@ import BookCover from './BookCover';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 const dateFormat = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium' });
+const stampFormat = new Intl.DateTimeFormat('en-GB', {
+  day: '2-digit',
+  month: 'short',
+  year: 'numeric',
+});
 
 type BorrowModalProps = {
   book: Pick<Book, '_id' | 'title' | 'author' | 'image'>;
@@ -29,6 +34,7 @@ export default function BorrowModal({
   const queryClient = useQueryClient();
   const borrowDate = dateFormat.format(openedAt);
   const returnDate = dateFormat.format(openedAt + BORROW_DAYS * DAY_MS);
+  const stampDate = stampFormat.format(openedAt + BORROW_DAYS * DAY_MS);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -74,10 +80,8 @@ export default function BorrowModal({
       <div className='modal-box flex max-w-lg flex-col gap-5 p-6 sm:p-8'>
         <div className='flex items-start justify-between gap-4'>
           <div>
-            <p className='text-xs font-semibold uppercase tracking-[0.2em] text-secondary'>
-              Borrow request
-            </p>
-            <h2 id='borrow-title' className='text-2xl font-semibold'>
+            <p className='label-caps text-primary'>Borrow request</p>
+            <h2 id='borrow-title' className='display text-[2.2rem]'>
               Borrow this book
             </h2>
           </div>
@@ -102,7 +106,7 @@ export default function BorrowModal({
             />
           </div>
           <div className='min-w-0'>
-            <p className='line-clamp-2 font-display text-lg font-semibold leading-snug'>
+            <p className='line-clamp-2 font-display text-xl leading-tight font-bold font-stretch-condensed'>
               {book.title}
             </p>
             <p className='truncate text-sm text-base-content/70'>
@@ -128,28 +132,38 @@ export default function BorrowModal({
               className='input w-full bg-base-200/60'
             />
           </label>
-          <label className='flex flex-col gap-1.5'>
-            <span className='text-sm font-semibold'>Borrow Date</span>
-            <input
-              value={borrowDate}
-              readOnly
-              className='input w-full bg-base-200/60'
-            />
-          </label>
-          <label className='flex flex-col gap-1.5'>
-            <span className='text-sm font-semibold'>Return Date</span>
-            <input
-              value={returnDate}
-              readOnly
-              className='input w-full bg-base-200/60'
-            />
-          </label>
+        </div>
+
+        <div className='slip flex items-center justify-between gap-4 p-4 sm:p-5'>
+          <dl className='flex flex-col gap-2 text-sm'>
+            <div className='flex flex-col'>
+              <dt className='label-caps text-[0.64rem] opacity-80'>Borrowed</dt>
+              <dd className='slip-date font-semibold'>{borrowDate}</dd>
+            </div>
+            <div className='flex flex-col'>
+              <dt className='label-caps text-[0.64rem] opacity-80'>
+                Loan period
+              </dt>
+              <dd className='slip-date font-semibold'>{BORROW_DAYS} days</dd>
+            </div>
+          </dl>
+          <span
+            role='img'
+            aria-label={`Return by ${returnDate}`}
+            className='stamp shrink-0 text-primary motion-safe:animate-stamp motion-safe:[animation-delay:180ms]'
+          >
+            <span className='label-caps text-[0.72rem] tracking-[0.3em]'>
+              Due
+            </span>
+            <span className='slip-date text-base leading-none font-semibold'>
+              {stampDate}
+            </span>
+          </span>
         </div>
 
         <p className='flex items-start gap-2 text-sm text-base-content/70'>
           <HiOutlineCalendarDays className='mt-0.5 size-5 shrink-0 text-primary' />
-          You can keep this book for {BORROW_DAYS} days. Return it from My
-          Borrows when you are done.
+          Return it from My Borrows when you are done.
         </p>
 
         <div className='modal-action mt-0 flex-col-reverse gap-2 sm:flex-row'>
@@ -157,7 +171,7 @@ export default function BorrowModal({
             type='button'
             onClick={requestClose}
             disabled={isPending}
-            className='btn btn-ghost rounded-full'
+            className='btn btn-ghost'
           >
             Cancel
           </button>
@@ -165,7 +179,7 @@ export default function BorrowModal({
             type='button'
             onClick={() => mutate()}
             disabled={isPending}
-            className='btn btn-primary rounded-full px-6'
+            className='btn btn-primary px-6'
           >
             {isPending && (
               <span className='loading loading-spinner loading-sm' />

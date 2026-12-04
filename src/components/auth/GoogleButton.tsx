@@ -34,7 +34,7 @@ export default function GoogleButton({
       type='button'
       onClick={handleClick}
       disabled={loading}
-      className='btn btn-outline w-full rounded-full border-base-300 bg-base-100 font-semibold hover:border-base-content/30 hover:bg-base-200 hover:text-base-content'
+      className='btn btn-outline w-full border-base-300 bg-base-100 font-semibold hover:border-base-content/30 hover:bg-base-200 hover:text-base-content'
     >
       {loading ? (
         <span className='loading loading-spinner loading-sm' />

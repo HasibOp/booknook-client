@@ -63,7 +63,7 @@ function Actions({
     <div className='flex flex-wrap gap-2'>
       <Link
         href={`/books/${borrow.bookId}`}
-        className='btn btn-ghost btn-sm rounded-full'
+        className='btn btn-ghost btn-sm'
         aria-label={`View ${borrow.bookTitle}`}
       >
         <HiOutlineEye className='size-4' />
@@ -72,7 +72,7 @@ function Actions({
       <button
         type='button'
         onClick={() => onReturn(borrow)}
-        className='btn btn-primary btn-sm rounded-full'
+        className='btn btn-primary btn-sm'
         aria-label={`Return ${borrow.bookTitle}`}
       >
         <HiOutlineArrowUturnLeft className='size-4' />
@@ -138,7 +138,7 @@ export default function MyBorrowsTable() {
           type='button'
           onClick={() => refetch()}
           disabled={isFetching}
-          className='btn btn-sm btn-warning rounded-full'
+          className='btn btn-sm btn-warning'
         >
           {isFetching && (
             <span className='loading loading-spinner loading-xs' />
@@ -180,7 +180,7 @@ export default function MyBorrowsTable() {
       <div className='hidden overflow-x-auto rounded-box border border-base-300 bg-base-100 shadow-sm md:block'>
         <table className='table'>
           <thead>
-            <tr className='text-xs uppercase tracking-widest'>
+            <tr className='label-caps text-[0.66rem]'>
               <th>Book</th>
               <th>Borrowed</th>
               <th>Return by</th>
@@ -201,16 +201,18 @@ export default function MyBorrowsTable() {
                         className='rounded-field'
                       />
                     </div>
-                    <p className='line-clamp-2 font-semibold'>
+                    <p className='line-clamp-2 font-display text-lg leading-tight font-bold font-stretch-condensed'>
                       {borrow.bookTitle}
                     </p>
                   </div>
                 </td>
-                <td className='whitespace-nowrap text-sm'>
+                <td className='slip-date whitespace-nowrap text-sm text-base-content/70'>
                   {dateFormat.format(new Date(borrow.borrowDate))}
                 </td>
-                <td className='whitespace-nowrap text-sm font-semibold'>
-                  {dateFormat.format(new Date(borrow.returnDate))}
+                <td className='whitespace-nowrap'>
+                  <span className='stamp slip-date px-2 py-1 text-sm font-semibold text-primary [--stamp-tilt:-2deg]'>
+                    {dateFormat.format(new Date(borrow.returnDate))}
+                  </span>
                 </td>
                 <td>
                   <DueBadge returnDate={borrow.returnDate} today={today} />
@@ -249,7 +251,7 @@ export default function MyBorrowsTable() {
                 Borrowed {dateFormat.format(new Date(borrow.borrowDate))}
                 <br />
                 Return by{' '}
-                <span className='font-semibold text-base-content'>
+                <span className='slip-date font-semibold text-primary'>
                   {dateFormat.format(new Date(borrow.returnDate))}
                 </span>
               </p>

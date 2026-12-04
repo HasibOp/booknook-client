@@ -43,7 +43,7 @@ function Actions({
     <div className='flex flex-wrap gap-2'>
       <Link
         href={`/books/${book._id}`}
-        className='btn btn-ghost btn-sm rounded-full'
+        className='btn btn-ghost btn-sm'
         aria-label={`View ${book.title}`}
       >
         <HiOutlineEye className='size-4' />
@@ -51,7 +51,7 @@ function Actions({
       </Link>
       <Link
         href={`/my-books/edit/${book._id}`}
-        className='btn btn-primary btn-sm btn-soft rounded-full'
+        className='btn btn-primary btn-sm btn-soft'
         aria-label={`Edit ${book.title}`}
       >
         <HiOutlinePencilSquare className='size-4' />
@@ -60,7 +60,7 @@ function Actions({
       <button
         type='button'
         onClick={() => onDelete(book)}
-        className='btn btn-error btn-sm btn-soft rounded-full'
+        className='btn btn-error btn-sm btn-soft'
         aria-label={`Delete ${book.title}`}
       >
         <HiOutlineTrash className='size-4' />
@@ -119,7 +119,7 @@ export default function MyBooksTable() {
           type='button'
           onClick={() => refetch()}
           disabled={isFetching}
-          className='btn btn-sm btn-warning rounded-full'
+          className='btn btn-sm btn-warning'
         >
           {isFetching && (
             <span className='loading loading-spinner loading-xs' />
@@ -150,7 +150,7 @@ export default function MyBooksTable() {
         >
           You have added {books.length} {books.length === 1 ? 'book' : 'books'}
         </p>
-        <Link href='/add-book' className='btn btn-primary btn-sm rounded-full'>
+        <Link href='/add-book' className='btn btn-primary btn-sm'>
           <HiOutlinePlus className='size-4' />
           Add a Book
         </Link>
@@ -159,7 +159,7 @@ export default function MyBooksTable() {
       <div className='hidden overflow-x-auto rounded-box border border-base-300 bg-base-100 shadow-sm md:block'>
         <table className='table'>
           <thead>
-            <tr className='text-xs uppercase tracking-widest'>
+            <tr className='label-caps text-[0.66rem]'>
               <th>Book</th>
               <th>Category</th>
               <th>Copies</th>

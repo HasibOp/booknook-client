@@ -68,7 +68,7 @@ export default function ConfirmModal({
             type='button'
             onClick={requestClose}
             disabled={pending}
-            className='btn btn-ghost rounded-full px-6'
+            className='btn btn-ghost px-6'
           >
             Cancel
           </button>
@@ -76,7 +76,7 @@ export default function ConfirmModal({
             type='button'
             onClick={onConfirm}
             disabled={pending}
-            className={`btn rounded-full px-6 ${tones[tone].button}`}
+            className={`btn px-6 ${tones[tone].button}`}
           >
             {pending && <span className='loading loading-spinner loading-sm' />}
             {pending ? pendingLabel : confirmLabel}
