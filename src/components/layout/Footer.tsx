@@ -32,15 +32,15 @@ const socials: { href: string; label: string; icon: IconType }[] = [
 const contacts: { icon: IconType; text: string; href?: string }[] = [
   {
     icon: HiOutlineEnvelope,
-    text: 'hello@booknook.app',
-    href: 'mailto:hello@booknook.app',
+    text: 'adnanope24@gmail.com',
+    href: 'mailto:adnanope24@gmail.com',
   },
   {
     icon: HiOutlinePhone,
-    text: '+880 1712-345678',
-    href: 'tel:+8801712345678',
+    text: '+880 187141 7303',
+    href: 'tel:+8801871417303',
   },
-  { icon: HiOutlineMapPin, text: 'Road 7, Dhanmondi, Dhaka 1205' },
+  { icon: HiOutlineMapPin, text: 'Chittagong, Bangladesh' },
 ];
 
 const linkClass =
